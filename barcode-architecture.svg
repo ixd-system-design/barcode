@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="624" viewBox="0 0 1200 624" role="img" aria-labelledby="title description">
+  <title id="title">Barcode lookup architecture</title>
+  <desc id="description">The browser passes camera frames to barcode-detector. Its ZXing-C++ decoder runs locally in WebAssembly, using a binary loaded from jsDelivr. The scanner app sends the decoded barcode directly to Open Food Facts and displays the returned product details.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#15242c"/>
+    </marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#00614d"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #15242c; }
+      .title { font-size: 38px; font-weight: 750; }
+      .subtitle { font-size: 18px; fill: #43565f; }
+      .lane { font-size: 14px; font-weight: 700; letter-spacing: 2px; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .detail { font-size: 16px; fill: #43565f; }
+      .code { font-family: Consolas, monospace; font-size: 14px; }
+      .edge { font-size: 14px; font-weight: 650; }
+      .network { fill: #00614d; }
+      .card { fill: #ffffff; stroke: #15242c; stroke-width: 2; }
+      .flow { fill: none; stroke: #15242c; stroke-width: 2; marker-end: url(#arrow); }
+      .remote { fill: none; stroke: #00614d; stroke-width: 2; marker-end: url(#green-arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="624" fill="#ffffff"/>
+  <text x="40" y="62" class="title">Barcode lookup architecture</text>
+  <text x="40" y="94" class="subtitle">Camera frames are decoded in the browser. The app sends the barcode to Open Food Facts.</text>
+
+  <rect x="40" y="125" width="719" height="450" fill="#f1f6f8" stroke="#bbcbd1"/>
+  <rect x="809" y="125" width="351" height="450" fill="#edf6f1" stroke="#b4cabf"/>
+  <text x="65" y="153" class="lane">BROWSER</text>
+  <text x="833" y="153" class="lane network">EXTERNAL SERVICES</text>
+
+  <rect x="65" y="190" width="190" height="111" class="card"/>
+  <text x="83" y="221" class="heading">Camera</text>
+  <text x="83" y="248" class="code">getUserMedia()</text>
+  <text x="83" y="274" class="detail">Live video frames</text>
+
+  <rect x="350" y="178" width="384" height="149" class="card"/>
+  <text x="370" y="209" class="heading">barcode-detector</text>
+  <text x="370" y="233" class="code">Ponyfill · detect(video)</text>
+  <rect x="369" y="247" width="346" height="62" fill="#e5eef2"/>
+  <text x="385" y="271" class="heading" style="font-size:17px">ZXing-C++ / WebAssembly</text>
+  <text x="385" y="294" class="detail">Decodes barcode patterns in the frame</text>
+
+  <rect x="833" y="190" width="302" height="111" class="card"/>
+  <text x="853" y="221" class="heading">jsDelivr CDN</text>
+  <text x="853" y="248" class="code">zxing_reader.wasm</text>
+  <text x="853" y="274" class="detail">Decoder binary loaded at runtime</text>
+
+  <path d="M255 245H350" class="flow"/>
+  <text x="302" y="234" class="edge" text-anchor="middle">Frames</text>
+  <path d="M833 278H715" class="remote" stroke-dasharray="5 4"/>
+  <rect x="743" y="250" width="81" height="20" fill="#ffffff"/>
+  <text x="783" y="265" class="edge network" text-anchor="middle">.wasm</text>
+
+  <path d="M542 327V413" class="flow"/>
+  <text x="557" y="365" class="edge">Decoded barcode</text>
+  <text x="557" y="386" class="code">rawValue + format</text>
+
+  <rect x="65" y="413" width="669" height="135" class="card"/>
+  <text x="85" y="448" class="heading">Scanner app</text>
+  <text x="85" y="477" class="detail">Freezes the camera frame and looks up the barcode.</text>
+  <text x="85" y="504" class="detail">Shows the product name, brand, size and photo when available.</text>
+  <text x="85" y="529" class="detail">Handles missing products and request failures.</text>
+
+  <rect x="833" y="413" width="302" height="135" class="card"/>
+  <text x="853" y="448" class="heading">Open Food Facts API</text>
+  <text x="853" y="477" class="code">/api/v3.6/product/{barcode}</text>
+  <text x="853" y="504" class="detail">Finds a product by barcode</text>
+  <text x="853" y="529" class="detail">and returns JSON.</text>
+
+  <path d="M734 467H833" class="remote"/>
+  <text x="783" y="456" class="edge network" text-anchor="middle">GET</text>
+  <path d="M833 515H734" class="remote"/>
+  <text x="783" y="504" class="edge network" text-anchor="middle">JSON</text>
+
+  <text x="40" y="605" class="detail">The app runs on GitHub Pages and calls Open Food Facts directly over HTTPS using CORS.</text>
+</svg>
