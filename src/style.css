@@ -6,3 +6,8 @@
 .controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; } .status, .label, .format { font: 15px/1.5 'Space Mono', monospace; } .status.active { color: #008000; } .button { min-height: 44px; padding: 10px 24px; border: 3px solid #000; border-radius: 0; cursor: pointer; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; } .button.primary { color: #fff; background: #000; } .button:hover { color: #000; background: #fff; } .button:active { border-width: 5px; padding: 8px 22px; }
 .result-panel { min-height: 280px; padding: 24px; } .label { margin: 0 0 40px; font-weight: 700; } output { display: block; overflow-wrap: anywhere; min-height: 90px; font: 48px/1.05 'Archivo Black', sans-serif; } .format { margin: 24px 0 0; color: #008000; text-transform: uppercase; }
 @media (max-width: 760px) { .app { width: calc(100% - 32px); padding-top: 16px; } header a { font-size: 24px; } .scanner { display: block; margin-top: 32px; } .camera-frame, video, #freeze-frame { min-height: 300px; height: 300px; } .result-panel { margin-top: 24px; min-height: 0; } .label { margin-bottom: 24px; } output { font-size: 36px; } }
+.product-status { margin: 24px 0 0; font: 14px/1.5 'Space Mono', monospace; }
+.product { margin-top: 16px; border-top: 3px solid #000; padding-top: 16px; overflow-wrap: anywhere; }
+.product h2 { margin: 0; font: 22px/1.2 'Archivo Black', sans-serif; }
+.product p { margin: 8px 0 0; line-height: 1.5; }
+.product img { width: 100%; max-height: 200px; margin-top: 16px; object-fit: contain; object-position: left; }
