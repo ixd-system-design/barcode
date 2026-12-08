@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="624" viewBox="0 0 1200 624" role="img" aria-labelledby="title description">
   <title id="title">Barcode lookup architecture</title>
-  <desc id="description">The browser passes camera frames to barcode-detector. Its ZXing-C++ decoder runs locally in WebAssembly, using a binary loaded from jsDelivr. The scanner app sends the decoded barcode directly to Open Food Facts and displays the returned product details.</desc>
+  <desc id="description">The browser passes camera frames to barcode-detector. Inside the library, a WebAssembly box contains zxing_reader.wasm, the compiled ZXing-C++ decoder that runs locally. A dashed arrow shows jsDelivr supplying this binary. The scanner app sends the decoded barcode directly to Open Food Facts and displays the returned product details.</desc>
 
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
@@ -39,12 +39,16 @@
   <text x="83" y="248" class="code">getUserMedia()</text>
   <text x="83" y="274" class="detail">Live video frames</text>
 
-  <rect x="350" y="178" width="384" height="149" class="card"/>
+  <rect x="350" y="178" width="384" height="179" class="card"/>
   <text x="370" y="209" class="heading">barcode-detector</text>
   <text x="370" y="233" class="code">Ponyfill · detect(video)</text>
-  <rect x="369" y="247" width="346" height="62" fill="#e5eef2"/>
-  <text x="385" y="271" class="heading" style="font-size:17px">ZXing-C++ / WebAssembly</text>
-  <text x="385" y="294" class="detail">Decodes barcode patterns in the frame</text>
+  <g>
+    <rect x="369" y="247" width="346" height="94" fill="#e5eef2" stroke="#99b2bd"/>
+    <text x="385" y="269" class="heading" style="font-size:17px">WebAssembly</text>
+    <rect x="385" y="279" width="313" height="49" fill="#ffffff" stroke="#99b2bd"/>
+    <text x="397" y="298" class="code">zxing_reader.wasm</text>
+    <text x="397" y="318" class="detail">Compiled ZXing-C++ barcode decoder</text>
+  </g>
 
   <rect x="833" y="190" width="302" height="111" class="card"/>
   <text x="853" y="221" class="heading">jsDelivr CDN</text>
@@ -53,13 +57,13 @@
 
   <path d="M255 245H350" class="flow"/>
   <text x="302" y="234" class="edge" text-anchor="middle">Frames</text>
-  <path d="M833 278H715" class="remote" stroke-dasharray="5 4"/>
-  <rect x="743" y="250" width="81" height="20" fill="#ffffff"/>
-  <text x="783" y="265" class="edge network" text-anchor="middle">.wasm</text>
+  <path d="M833 292H698" class="remote" stroke-dasharray="5 4"/>
+  <rect x="743" y="264" width="81" height="20" fill="#ffffff"/>
+  <text x="783" y="279" class="edge network" text-anchor="middle">.wasm</text>
 
-  <path d="M542 327V413" class="flow"/>
-  <text x="557" y="365" class="edge">Decoded barcode</text>
-  <text x="557" y="386" class="code">rawValue + format</text>
+  <path d="M542 357V413" class="flow"/>
+  <text x="557" y="381" class="edge">Decoded barcode</text>
+  <text x="557" y="402" class="code">rawValue + format</text>
 
   <rect x="65" y="413" width="669" height="135" class="card"/>
   <text x="85" y="448" class="heading">Scanner app</text>
