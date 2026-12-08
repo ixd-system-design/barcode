@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="624" viewBox="0 0 1200 624" role="img" aria-labelledby="title description">
   <title id="title">Barcode lookup architecture</title>
-  <desc id="description">The browser passes camera frames to barcode-detector. Inside the library, a WebAssembly box contains zxing_reader.wasm, the compiled ZXing-C++ decoder that runs locally. A dashed arrow shows jsDelivr supplying this binary. The scanner app sends the decoded barcode directly to Open Food Facts and displays the returned product details.</desc>
+  <desc id="description">The browser passes camera frames to barcode-detector. Inside the library, a WebAssembly box contains zxing_reader.wasm, the compiled ZXing-C++ decoder that runs locally. A dashed arrow shows jsDelivr supplying this binary. The scanner app sends the decoded barcode directly to Open Food Facts and displays the returned product details, which come from crowdsourced community data.</desc>
 
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
@@ -74,8 +74,8 @@
   <rect x="833" y="413" width="302" height="135" class="card"/>
   <text x="853" y="448" class="heading">Open Food Facts API</text>
   <text x="853" y="477" class="code">/api/v3.6/product/{barcode}</text>
-  <text x="853" y="504" class="detail">Finds a product by barcode</text>
-  <text x="853" y="529" class="detail">and returns JSON.</text>
+  <text x="853" y="504" class="detail">Returns product details as JSON</text>
+  <text x="853" y="529" class="detail">From crowdsourced community data</text>
 
   <path d="M734 467H833" class="remote"/>
   <text x="783" y="456" class="edge network" text-anchor="middle">GET</text>

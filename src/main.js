@@ -2,7 +2,24 @@ import './style.css'
 import { BarcodeDetector } from 'barcode-detector/ponyfill'
 
 const productEndpoint = 'https://world.openfoodfacts.org/api/v3.6/product/'
-const productFields = 'product_name,brands,quantity,image_front_url'
+const productFields = 'product_name,brands,quantity,image_front_url,nutrition.aggregated_set'
+const nutritionBases = new Map([
+  ['100g', '100 g'],
+  ['100ml', '100 mL'],
+  ['serving', 'serving'],
+  ['1kg', '1 kg'],
+])
+const nutritionRows = [
+  ['energy-kcal', 'Energy'],
+  ['fat', 'Fat'],
+  ['saturated-fat', 'Saturated fat'],
+  ['carbohydrates', 'Carbohydrates'],
+  ['sugars', 'Sugars'],
+  ['fiber', 'Fibre'],
+  ['proteins', 'Protein'],
+  ['salt', 'Salt'],
+]
+const nutrientNumber = new Intl.NumberFormat('en', { maximumSignificantDigits: 5 })
 
 document.querySelector('#app').innerHTML = `
 <main class="app">
@@ -16,6 +33,11 @@ document.querySelector('#app').innerHTML = `
         <h2 id="product-name"></h2>
         <p id="product-details" hidden></p>
         <img id="product-image" alt="" hidden>
+        <section class="nutrition" aria-labelledby="nutrition-heading">
+          <h3 id="nutrition-heading">Nutrition</h3>
+          <p id="nutrition-basis"></p>
+          <dl id="nutrition-values" hidden></dl>
+        </section>
       </div>
     </aside>
   </section>
@@ -34,6 +56,8 @@ const productPanel = document.querySelector('#product')
 const productName = document.querySelector('#product-name')
 const productDetails = document.querySelector('#product-details')
 const productImage = document.querySelector('#product-image')
+const nutritionBasis = document.querySelector('#nutrition-basis')
+const nutritionValues = document.querySelector('#nutrition-values')
 let stream
 let scanning = false
 let detector
@@ -53,6 +77,31 @@ function clearProduct() {
 }
 
 productImage.addEventListener('error', () => { productImage.hidden = true })
+
+function renderNutrition(nutrition) {
+  const basis = nutritionBases.get(nutrition?.per)
+  nutritionValues.replaceChildren()
+
+  if (basis) {
+    for (const [id, label] of nutritionRows) {
+      const nutrient = nutrition.nutrients?.[id]
+      if (!Number.isFinite(nutrient?.value) || !nutrient.unit || nutrient.source === 'estimate') continue
+
+      const row = document.createElement('div')
+      const name = document.createElement('dt')
+      const amount = document.createElement('dd')
+      name.textContent = label
+      amount.textContent = `${nutrient.modifier ?? ''}${nutrientNumber.format(nutrient.value)} ${nutrient.unit}`
+      row.append(name, amount)
+      nutritionValues.append(row)
+    }
+  }
+
+  const hasValues = nutritionValues.childElementCount > 0
+  const preparation = nutrition?.preparation === 'prepared' ? ' (as prepared)' : ''
+  nutritionBasis.textContent = hasValues ? `Per ${basis}${preparation}` : 'Nutrition data unavailable.'
+  nutritionValues.hidden = !hasValues
+}
 
 async function lookupProduct(barcode) {
   if (!/^(?:[0-9]{8}|[0-9]{12,14})$/.test(barcode)) return
@@ -83,7 +132,7 @@ async function lookupProduct(barcode) {
     }
     if (!data.product) throw new Error('Open Food Facts returned no product data')
 
-    const { product_name, brands, quantity, image_front_url } = data.product
+    const { product_name, brands, quantity, image_front_url, nutrition } = data.product
     productName.textContent = product_name?.trim() || 'Unnamed product'
     productDetails.textContent = [brands?.trim(), quantity?.trim()].filter(Boolean).join(' · ')
     productDetails.hidden = !productDetails.textContent
@@ -91,6 +140,7 @@ async function lookupProduct(barcode) {
       productImage.src = image_front_url
       productImage.hidden = false
     }
+    renderNutrition(nutrition?.aggregated_set)
     productPanel.hidden = false
     setProductStatus('Product found in Open Food Facts.')
   } catch {
